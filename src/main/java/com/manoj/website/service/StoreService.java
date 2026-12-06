@@ -1,12 +1,46 @@
 package com.manoj.website.service;
 
+import com.manoj.website.model.Product;
 import com.manoj.website.repository.StoreRepo;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StoreService {
+    @Autowired
     private StoreRepo repo;
     public String load(){
         return "welsome to ecommerse website";
+    }
+
+    public Product addProduct(Product product) {
+        return repo.save(product);
+    }
+
+    public List<Product> getAllProducts() {
+        return repo.findAll();
+    }
+
+    public void deleteProduct(Integer id) {
+         repo.deleteById(id);
+    }
+
+    public Product updateproduct(Integer id, Product product) {
+        Product old=repo.findById(id).orElse(null);
+        if(old==null){
+            product.setId(null);
+            return repo.save(product);
+        }
+        old.setName(product.getName());
+        old.setPrice(product.getPrice());
+        old.setQuantity(product.getQuantity());
+        return repo.save(old);
+    }
+
+    public Product getProduct(Integer id) {
+        return repo.findById(id).orElse(null);
     }
 }
