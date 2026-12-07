@@ -12,29 +12,33 @@ public class StoreController {
     public StoreController(StoreService service) {
         this.service = service;
     }
-    @GetMapping(value = "/load")
+    @GetMapping(value = "/products/load")
     public String load(){
         return service.load();
     }
-    @GetMapping("/{id}")
+    @GetMapping("/products/{id}")
     public Product getProduct(@PathVariable Integer id){
         return service.getProduct(id);
     }
-    @PostMapping("/product")
+    @PostMapping("/products")
     public Product addProduct(@RequestBody Product product){
        return service.addProduct(product);
     }
-    @GetMapping("/product")
+    @GetMapping("/products")
     public List<Product> getAllProducts(){
         return service.getAllProducts();
     }
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/products/{id}")
     public String  deleteproduct(@PathVariable Integer id){
          service.deleteProduct(id);
          return "deleted successfully";
     }
-    @PutMapping("/{id}")
+    @PutMapping("/products/{id}")
     public Product updateProduct(@PathVariable Integer id,@RequestBody Product product){
         return service.updateproduct(id,product);
+    }
+    @PatchMapping("/products/{id}")
+    public Product updateSpecific(@PathVariable Integer id,@RequestBody Product product){
+        return service.updateSpecific(id,product);
     }
 }

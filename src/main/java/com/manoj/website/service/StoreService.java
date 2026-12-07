@@ -43,4 +43,20 @@ public class StoreService {
     public Product getProduct(Integer id) {
         return repo.findById(id).orElse(null);
     }
+
+    public Product updateSpecific(Integer id, Product product) {
+        Product old=repo.findById(id).orElse(null);
+        if(old==null){
+            return null;
+        }
+        if(product.getName()!=null){
+            old.setName(product.getName());
+        }if(product.getPrice()>0){
+            old.setPrice(product.getPrice());
+        }if(product.getQuantity()!=null){
+            old.setQuantity(product.getQuantity());
+        }
+        repo.save(old);
+        return old;
+    }
 }
