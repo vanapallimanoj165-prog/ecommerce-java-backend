@@ -51,12 +51,16 @@ public class StoreService {
         }
         if(product.getName()!=null){
             old.setName(product.getName());
-        }if(product.getPrice()>0){
+        }if(product.getPrice()!=null){
             old.setPrice(product.getPrice());
         }if(product.getQuantity()!=null){
             old.setQuantity(product.getQuantity());
         }
         repo.save(old);
         return old;
+    }
+
+    public List<Product> search(String query) {
+        return repo.findByNameContainingIgnoreCase(query);
     }
 }
