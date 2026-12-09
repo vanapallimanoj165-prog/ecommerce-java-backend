@@ -1,6 +1,7 @@
 package com.manoj.website.controller;
 
 import com.manoj.website.model.Product;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.manoj.website.service.StoreService;
@@ -28,7 +29,7 @@ public class StoreController {
         return ResponseEntity.ok(product);
     }
     @PostMapping("/products")
-    public ResponseEntity<Product> addProduct(@RequestBody Product product){
+    public ResponseEntity<Product> addProduct(@Valid @RequestBody Product product){
        Product saved=service.addProduct(product);
         URI location=URI.create("products"+product.getId());
         return ResponseEntity.created(location).body(product);

@@ -1,8 +1,11 @@
 package com.manoj.website.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
+import lombok.NonNull;
 import org.springframework.stereotype.Component;
 
 @Entity
@@ -13,7 +16,9 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @NotBlank(message = "product name is required")
     private String name;
+    @Positive(message = "price will be positive")
     private Double price;
     private Integer quantity;
 //    public Product(){
@@ -33,7 +38,6 @@ public class Product {
     public void setId(Integer id) {
         this.id = id;
     }
-
     public String getName() {
         return name;
     }

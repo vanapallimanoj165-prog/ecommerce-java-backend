@@ -1,5 +1,6 @@
 package com.manoj.website.service;
 
+import com.manoj.website.exception.ResourseNotFoundException;
 import com.manoj.website.model.Product;
 import com.manoj.website.repository.StoreRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +42,7 @@ public class StoreService {
     }
 
     public Product getProduct(Integer id) {
-        return repo.findById(id).orElse(null);
+        return repo.findById(id).orElseThrow(()->new ResourseNotFoundException("Product not found with id:" + id));
     }
 
     public Product updateSpecific(Integer id, Product product) {
