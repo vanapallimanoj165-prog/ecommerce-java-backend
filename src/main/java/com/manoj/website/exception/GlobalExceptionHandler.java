@@ -6,6 +6,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.util.List;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler{
     @ExceptionHandler(ResourseNotFoundException.class)
@@ -15,10 +17,12 @@ public class GlobalExceptionHandler{
 
     }
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<String> invalidArugument(MethodArgumentNotValidException ex){
-        String message=ex.getBindingResult()
-                .getFieldError()
-                .getDefaultMessage();
+    public ResponseEntity<List<String>> invalidArugument(MethodArgumentNotValidException ex){
+        List<String> message=ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error->error.getDefaultMessage())
+                .toList();
         return ResponseEntity.badRequest().body(message);
     }
 }
