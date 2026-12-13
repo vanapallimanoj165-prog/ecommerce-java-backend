@@ -11,8 +11,12 @@ import java.util.Optional;
 
 @Service
 public class StoreService {
-    @Autowired
-    private StoreRepo repo;
+//    @Autowired
+//    private StoreRepo repo;
+    private final StoreRepo repo;
+    public StoreService(StoreRepo repo){
+        this.repo=repo;
+    }
     public String load(){
         return "welsome to ecommerse website";
     }

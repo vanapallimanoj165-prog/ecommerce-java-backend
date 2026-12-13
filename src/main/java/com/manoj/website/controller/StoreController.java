@@ -15,14 +15,16 @@ import java.net.URI;
 import java.util.List;
 @RestController
 public class StoreController {
-    @Autowired
-    private StoreService service;
-    @Autowired
-    private ProductMapper mapper;
-
-//    public StoreController(StoreService service) {
-//        this.service = service;
-//    }
+//    @Autowired
+//    private StoreService service;
+//    @Autowired
+//    private ProductMapper mapper;
+    private final StoreService service;
+    private final ProductMapper mapper;
+    public StoreController(StoreService service,ProductMapper mapper) {
+        this.service = service;
+        this.mapper=mapper;
+    }
     @GetMapping(value = "/products/load")
     public String load(){
         return service.load();
