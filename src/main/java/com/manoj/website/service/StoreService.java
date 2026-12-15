@@ -64,8 +64,23 @@ public class StoreService {
         repo.save(old);
         return old;
     }
+    public List<Product> searchByName(String name) {
+        return repo.findByNameContainingIgnoreCase(name);
+    }
 
-    public List<Product> search(String query) {
-        return repo.findByNameContainingIgnoreCase(query);
+    public List<Product> filterByPrice(Double price) {
+        return repo.findByPriceLessThan(price);
+    }
+
+    public List<Product> filterByPriceRange(Double min, Double max) {
+        return repo.findByPriceBetween(min, max);
+    }
+
+    public List<Product> sortByPriceAsc() {
+        return repo.findByOrderByPriceAsc();
+    }
+
+    public List<Product> sortByPriceDesc() {
+        return repo.findByOrderByPriceDesc();
     }
 }

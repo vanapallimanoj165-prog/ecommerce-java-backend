@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import com.manoj.website.service.StoreService;
 
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.List;
 @RestController
 public class StoreController {
@@ -91,8 +92,46 @@ public class StoreController {
         return ResponseEntity.ok(p);
     }
     @GetMapping("/products/search")
-    public ResponseEntity<List<Product>> searchProduct(@RequestParam String query){
-        List<Product> products=service.search(query);
-        return ResponseEntity.ok(products);
+    public ResponseEntity<List<ProductResponseDTO>> searchByName(@RequestParam String name){
+        List<Product> products=service.searchByName(name);
+//        ArrayList<ProductResponseDTO> res=new ArrayList<>();
+//        for(Product product:products){
+//            ProductResponseDTO response= mapper.toResponseDTO(product);
+//            res.add(response);
+//        }
+        List<ProductResponseDTO> res=products.stream()
+                .map(product -> mapper.toResponseDTO(product))
+                .toList();
+        return ResponseEntity.ok(res);
     }
+    @GetMapping("/products/filter")
+    public ResponseEntity<List<ProductResponseDTO>> filterByPrice(@RequestParam Double price){
+        List<Product> products=service.filterByPrice(price);
+        List<ProductResponseDTO> res=products.stream()
+                .map(product -> mapper.toResponseDTO(product))
+                .toList();
+        return ResponseEntity.ok(res);
+    }
+    @GetMapping("/products/range")
+    public ResponseEntity<List<ProductResponseDTO>> filterByPriceRange(@RequestParam Double min,@RequestParam Double max){
+        List<Product> products=service.filterByPriceRange(min,max);
+        List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
+        return ResponseEntity.ok(res);
+    }
+    @GetMapping("/products/sort/asc")
+    public ResponseEntity<List<ProductResponseDTO>> sortAsc() {
+
+        List<Product> products = service.sortByPriceAsc();
+        List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
+
+        return ResponseEntity.ok(res);
+    }
+    @GetMapping("/products/sort/desc")
+    public ResponseEntity<List<ProductResponseDTO>> sortDsc() {
+
+        List<Product> products = service.sortByPriceDesc();
+        List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
+        return ResponseEntity.ok(res);
+    }
+
 }
