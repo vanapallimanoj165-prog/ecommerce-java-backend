@@ -1,7 +1,11 @@
 package com.manoj.website.repository;
 
+import com.manoj.website.dto.ProductProjection;
 import com.manoj.website.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.NativeQuery;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -33,6 +37,16 @@ public interface StoreRepo extends JpaRepository<Product,Integer> {
 
     // Sort products by price in descending order
     List<Product> findByOrderByPriceDesc();
-
-
+    @Query("select p from Product p where p.price>:price")
+    List<Product> findExpensiveProducts(@Param("price") Double price);
+    @Query("select p from Product p where p.price between :min AND :max")
+    List<Product> findProductByPriceRanges(@Param("min") Double min,@Param("max") Double max);
+    @Query("select p from Product p where lower(p.name) like lower(concat('%',:name,'%'))")
+    List<Product> searchProduct(@Param("name") String name);
+    //native
+    @Query(value = "select * from products where price>:price",nativeQuery = true)
+    List<Product> findProductUsingNativeQuery(@Param("price") Double price);
+    //projection uses to retrive required fields
+    @Query("select p.name as name,p.price as price from Product p")
+    List<ProductProjection> findProductDetails();
 }

@@ -1,5 +1,6 @@
 package com.manoj.website.controller;
 
+import com.manoj.website.dto.ProductProjection;
 import com.manoj.website.dto.ProductRequestDTO;
 import com.manoj.website.dto.ProductResponseDTO;
 import com.manoj.website.dto.ProductUpdateDTO;
@@ -133,5 +134,37 @@ public class StoreController {
         List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
         return ResponseEntity.ok(res);
     }
+    //jpql and native and projection
+    @GetMapping("/products/jpql/expensive")
+    public ResponseEntity<List<ProductResponseDTO>> findExpensiveProducts(@RequestParam Double price){
+        List<Product> products=service.findExpensiveproducts(price);
+        List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
+        return ResponseEntity.ok(res);
+    }
+    @GetMapping("/products/jpql/range")
+    public  ResponseEntity<List<ProductResponseDTO>> findProductByPriceRange(@RequestParam Double  min,@RequestParam Double max){
+        List<Product> products=service.findProductByPriceRange(min, max);
+        List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
+        return ResponseEntity.ok(res);
+
+    }
+    @GetMapping("/products/jpql")
+    public ResponseEntity<List<ProductResponseDTO>> searchProduct(@RequestParam String name){
+        List<Product> products =service.searchProduct(name);
+        List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
+        return ResponseEntity.ok(res);
+    }
+    @GetMapping("/products/native")
+    public ResponseEntity<List<ProductResponseDTO>> findProductUsingNativeQuery(@RequestParam Double price){
+        List<Product> products=service.findProdutUsingNativeQuery(price);
+        List<ProductResponseDTO> res=products.stream().map(product -> mapper.toResponseDTO(product)).toList();
+        return ResponseEntity.ok(res);
+    }
+    @GetMapping("/products/details")
+    public ResponseEntity<List<ProductProjection>> findProductDetails(){
+        List<ProductProjection> products=service.findProductDetails();
+        return ResponseEntity.ok(products);
+    }
+
 
 }

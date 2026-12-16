@@ -1,5 +1,6 @@
 package com.manoj.website.service;
 
+import com.manoj.website.dto.ProductProjection;
 import com.manoj.website.exception.ResourseNotFoundException;
 import com.manoj.website.model.Product;
 import com.manoj.website.repository.StoreRepo;
@@ -82,5 +83,23 @@ public class StoreService {
 
     public List<Product> sortByPriceDesc() {
         return repo.findByOrderByPriceDesc();
+    }
+    //jpql and native and projection
+    public List<Product> findExpensiveproducts(Double price){
+        return repo.findExpensiveProducts(price);
+    }
+    public List<Product> findProductByPriceRange(Double min,Double max){
+        return repo.findProductByPriceRanges(min, max);
+    }
+    public List<Product> searchProduct(String name){
+        return repo.searchProduct(name);
+    }
+    //native
+    public List<Product> findProdutUsingNativeQuery(Double price){
+        return repo.findProductUsingNativeQuery(price);
+    }
+    //projection
+    public List<ProductProjection> findProductDetails(){
+        return repo.findProductDetails();
     }
 }
