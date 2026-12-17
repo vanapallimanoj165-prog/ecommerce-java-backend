@@ -5,6 +5,8 @@ import com.manoj.website.exception.ResourseNotFoundException;
 import com.manoj.website.model.Product;
 import com.manoj.website.repository.StoreRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -101,5 +103,9 @@ public class StoreService {
     //projection
     public List<ProductProjection> findProductDetails(){
         return repo.findProductDetails();
+    }
+    //pagination
+    public Page<Product> findAll(Pageable pageable){
+        return repo.findAll(pageable);
     }
 }

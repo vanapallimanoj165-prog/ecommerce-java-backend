@@ -2,6 +2,8 @@ package com.manoj.website.repository;
 
 import com.manoj.website.dto.ProductProjection;
 import com.manoj.website.model.Product;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.NativeQuery;
 import org.springframework.data.jpa.repository.Query;
@@ -37,6 +39,9 @@ public interface StoreRepo extends JpaRepository<Product,Integer> {
 
     // Sort products by price in descending order
     List<Product> findByOrderByPriceDesc();
+
+
+    //jpql
     @Query("select p from Product p where p.price>:price")
     List<Product> findExpensiveProducts(@Param("price") Double price);
     @Query("select p from Product p where p.price between :min AND :max")
@@ -49,4 +54,6 @@ public interface StoreRepo extends JpaRepository<Product,Integer> {
     //projection uses to retrive required fields
     @Query("select p.name as name,p.price as price from Product p")
     List<ProductProjection> findProductDetails();
+    //pagination
+    Page<Product> findAll(Pageable pageable);
 }

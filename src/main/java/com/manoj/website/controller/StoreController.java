@@ -8,6 +8,10 @@ import com.manoj.website.mapper.ProductMapper;
 import com.manoj.website.model.Product;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.manoj.website.service.StoreService;
@@ -164,6 +168,25 @@ public class StoreController {
     public ResponseEntity<List<ProductProjection>> findProductDetails(){
         List<ProductProjection> products=service.findProductDetails();
         return ResponseEntity.ok(products);
+    }
+
+    //pagination
+    @GetMapping("/products/page")
+    public ResponseEntity<Page<ProductResponseDTO>> findAll(@RequestParam(defaultValue = "0") int page,@RequestParam(defaultValue = "2") int size,@RequestParam(defaultValue = "id") String sortBy,@RequestParam(defaultValue = "asc") String direction){
+        if (!direction.equalsIgnoreCase("asc")
+                && !direction.equalsIgnoreCase("desc")) {
+            return ResponseEntity.badRequest().build();
+        }
+        Sort sort;
+        if(direction.equalsIgnoreCase("asc")){
+            sort=Sort.by(sortBy).ascending();
+        }else{
+            sort=Sort.by(sortBy).descending();
+        }
+        Pageable pageable= PageRequest.of(page, size,sort);
+        Page<Product> products=service.findAll(pageable);
+        Page<ProductResponseDTO> res=products.map(product -> mapper.toResponseDTO(product));
+        return ResponseEntity.ok(res);
     }
 
 
