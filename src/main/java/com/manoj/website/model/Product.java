@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Entity
@@ -28,6 +29,10 @@ public class Product {
     private Double price;
     @NotNull(message = "quantity required")
     private Integer quantity;
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    @Autowired
+    private Category category;
 //    public Product(){
 //
 //    }
@@ -37,6 +42,14 @@ public class Product {
 //        this.price = price;
 //        this.quantity = quantity;
 //    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
 
     public Integer getId() {
         return id;

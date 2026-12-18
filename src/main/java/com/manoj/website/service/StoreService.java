@@ -1,13 +1,17 @@
 package com.manoj.website.service;
 
 import com.manoj.website.dto.ProductProjection;
+import com.manoj.website.dto.ProductWithCategoryRequestDTO;
 import com.manoj.website.exception.ResourseNotFoundException;
+import com.manoj.website.model.Category;
 import com.manoj.website.model.Product;
+import com.manoj.website.repository.CategoryRepo;
 import com.manoj.website.repository.StoreRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,8 +21,10 @@ public class StoreService {
 //    @Autowired
 //    private StoreRepo repo;
     private final StoreRepo repo;
-    public StoreService(StoreRepo repo){
+    private final CategoryRepo categoryRepo;
+    public StoreService(StoreRepo repo,CategoryRepo categoryRepo){
         this.repo=repo;
+        this.categoryRepo=categoryRepo;
     }
     public String load(){
         return "welsome to ecommerse website";
@@ -107,5 +113,16 @@ public class StoreService {
     //pagination
     public Page<Product> findAll(Pageable pageable){
         return repo.findAll(pageable);
+    }
+    public Product addProductWithCategory(ProductWithCategoryRequestDTO dto){
+        Category category=new Category();
+        category.setName(dto.getCategoryName());
+        Category savedCategory=categoryRepo.save(category);
+        Product product=new Product();
+        product.setName(dto.getName());
+        product.setQuantity(dto.getQuantity());
+        product.setPrice(dto.getPrice());
+        product.setCategory(savedCategory);
+        return repo.save(product);
     }
 }

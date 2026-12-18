@@ -1,9 +1,6 @@
 package com.manoj.website.controller;
 
-import com.manoj.website.dto.ProductProjection;
-import com.manoj.website.dto.ProductRequestDTO;
-import com.manoj.website.dto.ProductResponseDTO;
-import com.manoj.website.dto.ProductUpdateDTO;
+import com.manoj.website.dto.*;
 import com.manoj.website.mapper.ProductMapper;
 import com.manoj.website.model.Product;
 import jakarta.validation.Valid;
@@ -12,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.manoj.website.service.StoreService;
@@ -188,6 +186,11 @@ public class StoreController {
         Page<ProductResponseDTO> res=products.map(product -> mapper.toResponseDTO(product));
         return ResponseEntity.ok(res);
     }
-
+    @PostMapping("/products/addProductWithCategory")
+    public ResponseEntity<ProductResponseDTO> addProductWithCategory( @Valid @RequestBody ProductWithCategoryRequestDTO dto){
+        Product product=service.addProductWithCategory(dto);
+        ProductResponseDTO res= mapper.toResponseDTO(product);
+        return ResponseEntity.status(HttpStatus.CREATED).body(res);
+    }
 
 }
