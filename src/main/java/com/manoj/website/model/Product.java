@@ -1,5 +1,6 @@
 package com.manoj.website.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.manoj.website.validation.ValidProductPrice;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -29,10 +30,13 @@ public class Product {
     private Double price;
     @NotNull(message = "quantity required")
     private Integer quantity;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     @Autowired
+    @JsonBackReference
     private Category category;
+    @OneToOne(mappedBy = "product")
+    private ProductDetails productDetails;
 //    public Product(){
 //
 //    }

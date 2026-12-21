@@ -2,6 +2,7 @@ package com.manoj.website.service;
 
 import com.manoj.website.dto.ProductProjection;
 import com.manoj.website.dto.ProductWithCategoryRequestDTO;
+import com.manoj.website.dto.StockUpdateRequestDTO;
 import com.manoj.website.exception.ResourseNotFoundException;
 import com.manoj.website.model.Category;
 import com.manoj.website.model.Product;
@@ -11,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
@@ -53,7 +55,7 @@ public class StoreService {
         old.setQuantity(product.getQuantity());
         return repo.save(old);
     }
-
+    @Transactional(readOnly = true)
     public Product getProduct(Integer id) {
         return repo.findById(id).orElseThrow(()->new ResourseNotFoundException("Product not found with id:" + id));
     }
@@ -125,4 +127,53 @@ public class StoreService {
         product.setCategory(savedCategory);
         return repo.save(product);
     }
+    public Category saveCategoryWithProducts(Category category){
+        for(Product product:category.getProducts()){
+            product.setCategory(category);
+        }
+        return categoryRepo.save(category);
+    }
+    @Transactional
+    public void removeProductFromCategory(
+            Integer categoryId, Integer productId) {
+
+        Category category = categoryRepo.findById(categoryId)
+                .orElseThrow(() ->
+                        new ResourseNotFoundException("Category not found"));
+
+        Product product = category.getProducts().stream()
+                .filter(p -> p.getId().equals(productId))
+                .findFirst()
+                .orElseThrow(() ->
+                        new ResourseNotFoundException("Product not found"));
+
+        category.removeProduct(product);
+    }
+    @Transactional
+    public String updateTwoProductStocks(StockUpdateRequestDTO request) {
+
+        // Find first product
+        Product product1 = repo.findById(
+                request.getFirstId()
+        ).orElseThrow(() ->
+                new RuntimeException("First product not found"));
+
+        // Update first product
+        product1.setQuantity(request.getFirstQuantity());
+
+        // Flush first update inside the transaction
+        repo.saveAndFlush(product1);
+
+        // Find second product
+        Product product2 = repo.findById(
+                request.getSecondId()
+        ).orElseThrow(() ->
+                new RuntimeException("Second product not found"));
+
+        // Update second product
+        product2.setQuantity(request.getSecondQuantity());
+
+        return "Both product stocks updated successfully";
+    }
+
 }

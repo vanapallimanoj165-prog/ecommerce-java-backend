@@ -2,6 +2,7 @@ package com.manoj.website.controller;
 
 import com.manoj.website.dto.*;
 import com.manoj.website.mapper.ProductMapper;
+import com.manoj.website.model.Category;
 import com.manoj.website.model.Product;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -192,5 +193,25 @@ public class StoreController {
         ProductResponseDTO res= mapper.toResponseDTO(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(res);
     }
+    @PostMapping("category/categorywithproduct")
+    public ResponseEntity<Category> saveCategoryWithProducts(@RequestBody Category category){
+        Category category1=service.saveCategoryWithProducts(category);
+        return ResponseEntity.ok(category1);
+    }
+    @DeleteMapping("/categories/{categoryId}/products/{productId}")
+    public ResponseEntity<String> removeProductFromCategory(@PathVariable Integer categoryId,@PathVariable Integer productId){
+        service.removeProductFromCategory(categoryId,productId);
+        return ResponseEntity.ok("product was removed from category");
+    }
+    @PutMapping("/products/update-two-stocks")
+    public ResponseEntity<String> updateTwoProductStocks(
+            @RequestBody StockUpdateRequestDTO request) {
+
+        String result =
+                service.updateTwoProductStocks(request);
+
+        return ResponseEntity.ok(result);
+    }
+
 
 }
