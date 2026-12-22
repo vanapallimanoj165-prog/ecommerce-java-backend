@@ -14,7 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Entity
-@Table(name = "products")
+@Table(name = "products",indexes = {@Index(name = "idx_productname",columnList = "name"),@Index(name="idx_category",columnList = "category_id")})
 @NoArgsConstructor
 @AllArgsConstructor
 public class Product {
@@ -23,12 +23,15 @@ public class Product {
     private Integer id;
     @Size(min = 2,max = 100,message = "name must be between 2 to 100 characters")
     @NotBlank(message = "product name is required")
+    @Column(nullable = false,length = 100)
     private String name;
     @NotNull(message = "product price is required")
     @Positive(message = "price will be positive")
     @ValidProductPrice
+    @Column(nullable = false)
     private Double price;
     @NotNull(message = "quantity required")
+    @Column(nullable = false)
     private Integer quantity;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
