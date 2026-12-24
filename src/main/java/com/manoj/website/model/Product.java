@@ -40,6 +40,7 @@ public class Product {
     private Category category;
     @OneToOne(mappedBy = "product")
     private ProductDetails productDetails;
+    private String description;
 //    public Product(){
 //
 //    }
@@ -49,6 +50,22 @@ public class Product {
 //        this.price = price;
 //        this.quantity = quantity;
 //    }
+
+    public ProductDetails getProductDetails() {
+        return productDetails;
+    }
+
+    public void setProductDetails(ProductDetails productDetails) {
+        this.productDetails = productDetails;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
     public Category getCategory() {
         return category;
