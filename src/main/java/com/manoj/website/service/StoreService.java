@@ -8,6 +8,7 @@ import com.manoj.website.model.Category;
 import com.manoj.website.model.Product;
 import com.manoj.website.repository.CategoryRepo;
 import com.manoj.website.repository.StoreRepo;
+import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@NoArgsConstructor(force = true)
 public class StoreService {
 //    @Autowired
 //    private StoreRepo repo;
@@ -28,6 +30,9 @@ public class StoreService {
         this.repo=repo;
         this.categoryRepo=categoryRepo;
     }
+
+
+
     public String load(){
         return "welsome to ecommerse website";
     }
@@ -174,6 +179,14 @@ public class StoreService {
         product2.setQuantity(request.getSecondQuantity());
 
         return "Both product stocks updated successfully";
+    }
+    public void validatePrice(Double price) {
+
+        if (price == null || price <= 0) {
+            throw new IllegalArgumentException(
+                    "Price must be greater than zero"
+            );
+        }
     }
 
 }
