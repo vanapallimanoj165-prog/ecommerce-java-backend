@@ -1,5 +1,4 @@
 package com.manoj.website.model;
-
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.manoj.website.validation.ValidProductPrice;
 import jakarta.persistence.*;
