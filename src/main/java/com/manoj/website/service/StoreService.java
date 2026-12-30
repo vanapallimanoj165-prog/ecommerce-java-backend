@@ -26,6 +26,7 @@ public class StoreService {
 //    private StoreRepo repo;
     private final StoreRepo repo;
     private final CategoryRepo categoryRepo;
+    @Autowired
     public StoreService(StoreRepo repo,CategoryRepo categoryRepo){
         this.repo=repo;
         this.categoryRepo=categoryRepo;
