@@ -1,6 +1,7 @@
 package com.manoj.website.model;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.manoj.website.validation.ValidProductPrice;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -23,14 +24,20 @@ public class Product {
     @Size(min = 2,max = 100,message = "name must be between 2 to 100 characters")
     @NotBlank(message = "product name is required")
     @Column(nullable = false,length = 100)
+    @Schema(description = "Name of the product",
+            example = "Dell Laptop")
     private String name;
     @NotNull(message = "product price is required")
     @Positive(message = "price will be positive")
     @ValidProductPrice
     @Column(nullable = false)
+    @Schema(description = "Price of the product",
+            example = "55000")
     private Double price;
     @NotNull(message = "quantity required")
     @Column(nullable = false)
+    @Schema(description = "Available quantity",
+            example = "10")
     private Integer quantity;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")

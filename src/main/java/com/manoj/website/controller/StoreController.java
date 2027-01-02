@@ -4,6 +4,11 @@ import com.manoj.website.dto.*;
 import com.manoj.website.mapper.ProductMapper;
 import com.manoj.website.model.Category;
 import com.manoj.website.model.Product;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -18,6 +23,8 @@ import com.manoj.website.service.StoreService;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+@Tag(name = "Products",
+        description = "APIs for managing e-commerce products")
 @RestController
 public class StoreController {
 
@@ -31,14 +38,32 @@ public class StoreController {
     public String load(){
         return service.load();
     }
+    @Operation(
+            summary = "Get product by ID",
+            description = "Retrieves a product using its ID"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Product found successfully"
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Product not found"
+            )
+    })
     @GetMapping("/products/{id}")
-    public ResponseEntity<Product> getProduct(@PathVariable Integer id){
+    public ResponseEntity<Product> getProduct(@Parameter(description = "id of the product") @PathVariable Integer id){
         Product product =service.getProduct(id);
         if(product==null){
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(product);
     }
+    @Operation(
+            summary = "Create product",
+            description = "Adds a new product to the store"
+    )
     @PostMapping("/products")
     public ResponseEntity<ProductResponseDTO> addProduct(@Valid @RequestBody ProductRequestDTO product){
 //        Product product1=new Product();
@@ -61,11 +86,19 @@ public class StoreController {
         List<Product> products= service.getAllProducts();
         return ResponseEntity.ok(products);
     }
+    @Operation(
+            summary = "Delete product",
+            description = "Deletes a product using its ID"
+    )
     @DeleteMapping("/products/{id}")
     public ResponseEntity<Void>  deleteproduct(@PathVariable Integer id){
          service.deleteProduct(id);
          return ResponseEntity.noContent().build();
     }
+    @Operation(
+            summary = "Update product",
+            description = "Updates the details of an existing product"
+    )
     @PutMapping("/products/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Integer id,@RequestBody Product product){
         Product product1=service.updateproduct(id,product);
@@ -74,6 +107,10 @@ public class StoreController {
         }
         return ResponseEntity.ok(product1);
     }
+    @Operation(
+            summary = "Partially update product",
+            description = "Updates selected fields of a product"
+    )
     @PatchMapping("/products/{id}")
     public ResponseEntity<ProductResponseDTO> updateSpecific(@PathVariable Integer id,@RequestBody ProductUpdateDTO product){
         //Product newProduct= service.updateSpecific(id,product);
